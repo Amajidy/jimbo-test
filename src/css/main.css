@@ -1,1 +1,6 @@
+@import url('./form/index.css');
 @import "tailwindcss";
+
+body {
+    direction: rtl;
+}

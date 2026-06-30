@@ -1,0 +1,65 @@
+.v-btn {
+  /* ساختار ثابتی که اصلاً تکان نمی‌خورد */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 320px;
+  height: 48px; /* ارتفاع ثابت برای جلوگیری از تغییر سایز هنگام لودینگ */
+  padding: 0 24px;
+  
+  /* تایپوگرافی و ظاهر */
+  font-family: sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2563eb; /* آبی ثابت */
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  
+  /* انیمیشن فقط برای تغییر رنگ (بدون جابجایی مکان) */
+  transition: background-color 0.2s ease;
+}
+
+/* تغییر رنگ ملایم فقط روی هوور (بدون بالا و پایین شدن) */
+.v-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* استایل حالت غیرفعال یا لودینگ */
+.v-btn:disabled {
+  background-color: #3b82f6;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* --- منطق و ساخت اسپینر لودینگ --- */
+
+/* وقتی کلاس loading فعال شد، متن دکمه کاملاً شفاف (مخفی) می‌شود */
+.v-btn.loading {
+  color: transparent; 
+}
+
+/* ساخت دایره چرخنده با استفاده از ::after */
+.v-btn.loading::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  
+  /* ساخت شکل دایره اسپینر */
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #ffffff; /* رنگ بخش در حال چرخش */
+  
+  /* اجرای انیمیشن چرخش */
+  animation: spin 0.8s linear infinite;
+}
+
+/* انیمیشن چرخش ۳۶۰ درجه */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
